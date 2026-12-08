@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders | Tailor Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">✂ Tailor<span>Pro</span></div><p class="side-label">WORKSPACE</p>
+    <a class="nav-link" href="/">▦ Dashboard</a><a class="nav-link" href="/customers">♙ Customers</a>
+    <a class="nav-link active" href="/orders">▤ Orders</a><a class="nav-link" href="/#payments">＄ Payments</a>
+    <div class="sidebar-footer">Tailor Shop Management</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><p class="eyebrow">STITCHING MANAGEMENT</p><h1>Orders</h1></div></header>
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">NEW WORK</p><h2>Create stitching order</h2></div></div>
+      <form id="orderForm" class="form-grid">
+        <label>Customer<select name="customer_id" id="orderCustomer" required><option value="">Choose customer</option></select></label>
+        <label>Dress type<input name="dress_type" required placeholder="Shalwar kameez"></label>
+        <label>Quantity<input name="quantity" type="number" min="1" value="1" required></label>
+        <label>Price per dress<input name="price_per_dress" type="number" min="0" step="0.01" required></label>
+        <label>Order date<input name="order_date" type="date" required></label>
+        <label>Delivery date<input name="delivery_date" type="date"></label>
+        <label class="full-width">Notes<textarea name="notes" rows="2" placeholder="Extra instructions…"></textarea></label>
+        <div class="form-actions"><button class="button" type="submit">Create order</button><span id="orderMessage" class="muted" role="status"></span></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">WORK QUEUE</p><h2>All orders</h2></div></div>
+      <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Order date</th><th>Delivery</th><th>Total</th><th>Paid</th><th>Status</th></tr></thead><tbody id="orderRows"><tr><td colspan="7">Loading orders…</td></tr></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

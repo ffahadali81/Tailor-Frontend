@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers | Tailor Shop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">✂ Tailor<span>Pro</span></div><p class="side-label">WORKSPACE</p>
+    <a class="nav-link" href="/">▦ Dashboard</a><a class="nav-link active" href="/customers">♙ Customers</a>
+    <a class="nav-link" href="/orders">▤ Orders</a><a class="nav-link" href="/#payments">＄ Payments</a>
+    <div class="sidebar-footer">Tailor Shop Management</div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><p class="eyebrow">CUSTOMER MANAGEMENT</p><h1>Customers</h1></div><a class="button" href="#addCustomer">＋ Add customer</a></header>
+    <section class="panel" id="addCustomer">
+      <div class="panel-heading"><div><p class="eyebrow">CUSTOMER PROFILE</p><h2>Add a customer</h2></div></div>
+      <form id="customerForm" class="form-grid">
+        <label>Full name<input name="name" required maxlength="100" placeholder="e.g. Ali Khan"></label>
+        <label>Phone number<input name="phone" required maxlength="20" placeholder="03xx-xxxxxxx"></label>
+        <label>Email address<input name="email" type="email" placeholder="name@example.com"></label>
+        <label>Address<input name="address" placeholder="Street, city"></label>
+        <div class="form-actions"><button class="button" type="submit">Save customer</button><span id="formMessage" class="muted" role="status"></span></div>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><p class="eyebrow">CUSTOMER DIRECTORY</p><h2>All customers</h2></div><input id="customerSearch" class="search" placeholder="Search name or phone…"></div>
+      <div class="table-wrap"><table><thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Orders</th><th>Action</th></tr></thead><tbody id="customerRows"><tr><td colspan="6">Loading customers…</td></tr></tbody></table></div>
+    </section>
+  </main>
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
